@@ -569,7 +569,33 @@
         .show-grid img{transition:none;}
         .btn{transition:none;}
       }
-    </style>
+          /* ---- Page-load squeegee wipe + sparkle (added 2026-12-25) ---- */
+      #sqw{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;}
+      #sqw .fog{position:absolute;inset:0;background:linear-gradient(115deg,rgba(214,230,242,.88),rgba(188,210,228,.82) 45%,rgba(206,226,240,.88));backdrop-filter:blur(7px) saturate(.75);-webkit-backdrop-filter:blur(7px) saturate(.75);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);animation:sqwWipe 1.15s cubic-bezier(.6,.05,.3,1) .25s forwards;}
+      #sqw .streaks{position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(100deg,transparent 0 46px,rgba(255,255,255,.20) 46px 50px,transparent 50px 96px);}
+      #sqw .squeegee{position:absolute;top:-6%;left:0;width:64px;height:118%;transform:translateX(-140px) rotate(9deg);animation:sqwPass 1.15s cubic-bezier(.6,.05,.3,1) .25s forwards;}
+      #sqw .squeegee .blade{position:absolute;top:0;bottom:0;left:29px;width:7px;background:linear-gradient(90deg,#20303c,#0d171f);border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.25),-3px 0 10px rgba(255,255,255,.35);}
+      #sqw .squeegee .frame{position:absolute;top:0;bottom:0;left:36px;width:16px;background:linear-gradient(90deg,rgba(160,175,188,.0),rgba(160,175,188,.85) 55%,rgba(120,138,152,.9));clip-path:polygon(0 0,100% 4%,100% 96%,0 100%);}
+      #sqw .squeegee .grip{position:absolute;top:50%;left:-6px;width:44px;height:120px;transform:translateY(-50%) rotate(90deg);transform-origin:center;background:linear-gradient(180deg,#f5b921,#dd9a06);border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.55);}
+      #sqw .spark{position:absolute;color:#fff;opacity:0;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,214,90,.95)) drop-shadow(0 0 2px rgba(255,255,255,.9));animation:sqwTwinkle .9s ease-out forwards;}
+      @keyframes sqwWipe{to{clip-path:polygon(118% 0,118% 0,102% 100%,102% 100%);}}
+      @keyframes sqwPass{to{transform:translateX(112vw) rotate(9deg);}}
+      @keyframes sqwTwinkle{0%{opacity:0;transform:scale(.2) rotate(0deg);}35%{opacity:1;transform:scale(1.15) rotate(25deg);}100%{opacity:0;transform:scale(.55) rotate(50deg);}}
+      @media (prefers-reduced-motion: reduce){#sqw{display:none;}}
+      /* ---- Gold buttons + badge (added 2026-12-25) ---- */
+      .btn-sky{background:linear-gradient(180deg,#f7bc33,#eda40d);color:#041a38;}
+      .btn-sky:hover{background:linear-gradient(180deg,#eda40d,#d98e04);box-shadow:0 12px 24px rgba(217,142,4,.38);}
+      .btn-navy{background:linear-gradient(180deg,#f7bc33,#eda40d);color:#041a38;}
+      .btn-navy:hover{background:linear-gradient(180deg,#eda40d,#d98e04);box-shadow:0 12px 24px rgba(217,142,4,.38);}
+      .btn-outline{border-color:#d98e04;color:#a86e02;}
+      .btn-outline:hover{background:rgba(242,168,29,.13);}
+      .book-badge{background:linear-gradient(160deg,#f8c445,#e79a06);color:#041a38;}
+      .book-badge a{color:#041a38;}
+      .price-hero .save{background:#f2a81d;color:#041a38;}
+      .of-eyebrow{border-color:rgba(247,188,51,.85);color:#ffd97a;}
+      .promo a{color:#ffd97a;}
+      @media (prefers-color-scheme: dark){ .btn-outline{color:#f7bc33;border-color:#f7bc33;} }
+</style>
   </head>
   <body>
     <!-- Promo bar -->
@@ -1638,5 +1664,31 @@
         document.getElementById('claimOk').classList.add('show');
       });
     </script>
-  </body>
+      <!-- Page-load squeegee wipe + sparkle -->
+    <div id="sqw" aria-hidden="true">
+      <div class="fog"><div class="streaks"></div></div>
+      <div class="squeegee"><div class="frame"></div><div class="blade"></div><div class="grip"></div></div>
+    </div>
+    <script>
+      (function () {
+        var wrap = document.getElementById('sqw');
+        if (!wrap) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { wrap.remove(); return; }
+        var glyphs = ['\u2726','\u2736','\u2727','\u2726'];
+        var W = window.innerWidth, H = window.innerHeight;
+        for (var i = 0; i < 16; i++) {
+          var s = document.createElement('span');
+          s.className = 'spark';
+          s.textContent = glyphs[i % glyphs.length];
+          var x = 6 + Math.random() * 88;
+          s.style.left = x + '%';
+          s.style.top = (8 + Math.random() * 80) + '%';
+          s.style.fontSize = (13 + Math.random() * 20) + 'px';
+          s.style.animationDelay = (0.35 + (x / 100) * 1.0 + Math.random() * 0.25) + 's';
+          wrap.appendChild(s);
+        }
+        setTimeout(function () { wrap.remove(); }, 2600);
+      })();
+    </script>
+</body>
 </html>
