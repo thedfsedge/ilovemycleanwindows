@@ -754,7 +754,7 @@
                 <div class="field">
                   <label for="fService">Service Needed</label>
                   <select id="fService" name="service">
-                    <option>Window Cleaning, $297 Special (20 Windows)</option>
+                    <option>Window Cleaning, Instant Quote</option>
                     <option>Window Cleaning, Residential</option>
                     <option>Window Cleaning, Commercial</option>
                     <option>Window Cleaning, Inside &amp; Out</option>
@@ -779,26 +779,26 @@
           <!-- Pricing card -->
           <div class="card price-card" id="pricing">
             <div class="sec-eyebrow price-eyebrow">Simple, Upfront Pricing</div>
-            <h3 style="margin-bottom:14px;">The $297 Premium Reset for New Customers</h3>
-            <p style="margin:0 0 24px;">Most first cleans start here. Twenty windows, inside and out, with tracks and screens included, the complete premium clean, one flat price, quoted before we start and never higher than your quote.</p>
+            <h3 style="margin-bottom:14px;">Your Price, Built From Your Windows</h3>
+            <p style="margin:0 0 24px;">No flat package that only fits one size of house. Answer a few questions about your home and your windows, and you see three exact prices for your home, one for each level of clean. Quoted before we start, and never higher than your quote.</p>
             <div class="price-hero">
-              <div class="lbl">New Customer Special</div>
-              <div class="reg">Regular value <s>$597</s></div>
-              <div class="amt">$297</div>
-              <div class="per">for 20 windows, full service</div>
-              <div><span class="save">You save $300, half off</span></div>
+              <div class="lbl">Three Packages</div>
+              <div class="reg">Essential, Complete, or the full Premium Reset</div>
+              <div class="amt">Your Price</div>
+              <div class="per">built from your actual windows</div>
+              <div><span class="save">See all three prices in about a minute</span></div>
             </div>
-            <div class="value-stack" aria-label="How the regular value adds up">
-              <div class="vs-title">How the $597 value adds up</div>
-              <div class="vs-row"><span>20 windows, inside &amp; out, $20/window</span><span>$400</span></div>
-              <div class="vs-row"><span>Track cleaning</span><span>$149</span></div>
-              <div class="vs-row"><span>Screens washed &amp; reinstalled</span><span>$48</span></div>
-              <div class="vs-row vs-total"><span>Regular total</span><span>$597</span></div>
-              <div class="vs-row vs-pay"><span>Your bundle price</span><span>$297</span></div>
-              <div class="vs-row vs-save">You save $300</div>
+            <div class="value-stack" aria-label="How the three packages stack up">
+              <div class="vs-title">How the three packages stack up</div>
+              <div class="vs-row"><span>The Essential Clean</span><span>Glass and frames</span></div>
+              <div class="vs-row"><span>The Complete Clean</span><span>Plus sills and screens</span></div>
+              <div class="vs-row"><span>The Premium Reset</span><span>Plus tracks vacuumed out</span></div>
+              
+              <div class="vs-row vs-pay"><span>Your price</span><span>From your instant quote</span></div>
+              <div class="vs-row vs-save">Exact price before we start, never higher than quoted</div>
             </div>
             <ul class="incl">
-              <li>One flat price for 20 windows, full service</li>
+              <li>Three packages, three prices, built from your actual windows</li>
               <li>Glass, tracks, sills, and screens, nothing skipped</li>
               <li>Exact price confirmed before we start. No hidden fees, ever</li>
               <li>Satisfaction guaranteed, checked on a final walkthrough with you</li>
@@ -851,7 +851,7 @@
       <div class="cta-in">
         <div style="flex:1;min-width:260px;">
           <h2>Let's Make Your Windows Shine<span class="spark"> ✦</span></h2>
-          <p style="margin:14px 0 0;font-size:18px;color:#dceeff;max-width:34em;">Get your exact price up front, pick a time that fits your schedule, and let specialists handle the rest. New customers: start with the $297 Premium Reset.</p>
+          <p style="margin:14px 0 0;font-size:18px;color:#dceeff;max-width:34em;">Get your exact price up front, pick a time that fits your schedule, and let specialists handle the rest. New customers: get your custom quote in about a minute.</p>
         </div>
         <div class="cta-btns">
           <a class="btn btn-outline" href="mailto:arnoldcaleb617@gmail.com?subject=Window%20Cleaning%20Quote%20Request" style="border-color:#fff;color:#fff;">Email Us</a>
@@ -897,7 +897,7 @@
         <div class="faq">
           <details>
             <summary>How much does window cleaning cost?</summary>
-            <div class="a">You'll know before we start, exactly. New customers can start with the $297 Premium Reset: 20 windows inside and out, tracks and screens included, a $597 value. Larger homes and commercial properties get the same treatment, an exact upfront quote, never higher than quoted.</div>
+            <div class="a">You'll know before we start, exactly. New customers can start with an instant quote: a few questions about your windows, then three exact prices for your home. Larger homes and commercial properties get the same treatment, an exact upfront quote, never higher than quoted.</div>
           </details>
           <details>
             <summary>Do you clean inside and outside?</summary>
@@ -1103,11 +1103,11 @@
       lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLb(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 
-      // In-site pages: home view <-> $297 offer page view (shared header & footer)
+      // In-site pages: shared header & footer
       var viewHome = document.getElementById('viewHome');
       var viewOffer = document.getElementById('viewOffer');
       var homeTitle = document.title;
-      var OFFER_TITLE = '20 Windows for $297, Arnold Professional Window Cleaning | Norman, OK';
+      var OFFER_TITLE = 'Instant Quote, Arnold Professional Window Cleaning | Norman, OK';
       function route() {
         if (!viewHome || !viewOffer) return;
         var h = location.hash || '#top';
@@ -1138,13 +1138,13 @@
           'Email: ' + ov('oEmail'),
           'Zip Code: ' + ov('oZip'),
           'Windows: ' + ov('oWindows'),
-          'Offer: New Customer Special, 20 Windows for $297 (regular value $597)',
+          'Offer: Instant Quote Request',
           '',
           'Message:',
           ov('oMsg') || '(none)'
         ];
         var ohref = 'mailto:arnoldcaleb617@gmail.com'
-          + '?subject=' + encodeURIComponent('Claim, $297 Special (20 Windows), ' + oname)
+          + '?subject=' + encodeURIComponent('Instant Quote Request, ' + oname)
           + '&body=' + encodeURIComponent(olines.join('\n'));
         window.location.href = ohref;
         document.getElementById('claimOk').classList.add('show');
