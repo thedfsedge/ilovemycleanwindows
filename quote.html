@@ -110,6 +110,28 @@
       .donebox{text-align:center;padding:10px 0;}
       footer.site{margin-top:56px;background:var(--navy-deep);color:#cfe6fa;padding:34px 0 90px;text-align:center;font-size:15px;}
       footer.site a{color:#bfe6ff;}
+      .sales{max-width:860px;margin:0 auto;padding:44px 20px 4px;}
+      .sales h2{font-size:clamp(26px,4vw,36px);margin-bottom:12px;text-align:center;}
+      .sales .lead{max-width:680px;margin:0 auto 10px;text-align:center;font-size:18px;}
+      .sales .eyebrow{font-family:"Libre Franklin",sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sky-text);font-size:13px;text-align:center;margin-bottom:12px;}
+      .mech{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:26px 0 6px;}
+      .mech .m{background:var(--pale-2);border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;}
+      .mech .m strong{display:block;font-family:"Libre Franklin",sans-serif;color:var(--ink);font-size:16.5px;margin-bottom:4px;}
+      .mech .m span{font-size:14px;}
+      .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 6px;}
+      @media (max-width:700px){.steps3{grid-template-columns:1fr;}}
+      .steps3 .s{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;box-shadow:var(--shadow-sm);}
+      .steps3 .n{font-family:"Libre Franklin",sans-serif;font-weight:900;font-size:26px;color:var(--gold);line-height:1;}
+      .steps3 h3{font-size:18px;margin:8px 0 6px;}
+      .steps3 p{margin:0;font-size:15.5px;}
+      .guarantee{background:linear-gradient(160deg,var(--navy-deep),var(--navy));border-radius:var(--radius);padding:30px 28px;text-align:center;margin:30px 0 6px;}
+      .guarantee h2{color:#fff;}
+      .guarantee p{color:#cfe6fa;max-width:620px;margin:0 auto 8px;}
+      .stack{max-width:560px;margin:22px auto 4px;background:var(--pale-2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
+      .stack .srow{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:16px;color:var(--ink);}
+      .stack .srow:last-of-type{border-bottom:none;}
+      .stack .stotal{display:flex;justify-content:space-between;gap:14px;padding-top:12px;font-family:"Libre Franklin",sans-serif;font-weight:900;font-size:19px;color:var(--ink);}
+      .salescta{text-align:center;margin:26px 0 2px;}
       .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -4px 18px rgba(6,38,79,.14);}
       .stickybar .btn{flex:1;padding:13px 10px;font-size:15px;}
       @media (max-width:760px){.stickybar{display:flex;}.hcta{display:none;}}
@@ -129,6 +151,49 @@
         <p>We do not clean windows for everybody. We do the premium clean. Tell us about your home and see three real prices for it, built from your actual windows. No phone tag, no guessing, no payment due today.</p>
         <div class="trust">IWCA Member &nbsp;•&nbsp; Norman, Oklahoma &nbsp;•&nbsp; Price in writing before we start</div>
       </div>
+    </section>
+
+    <section class="sales">
+      <div class="eyebrow">The Premium Clean</div>
+      <h2>You cleaned the whole house. Then the sun hit the windows.</h2>
+      <p class="lead">That is the moment everybody sees what got missed. Streaks in the glass. Dust sitting in the tracks. Screens so gray they dim the room. The house is clean, and the windows tell a different story.</p>
+      <p class="lead">Most window cleaning stops at the glass. Ours does not. The premium clean is the whole window, every part of it, cleaned inside and out.</p>
+      <div class="mech">
+        <div class="m"><strong>Glass</strong><span>Inside and out, streak free</span></div>
+        <div class="m"><strong>Frames</strong><span>Wiped down and detailed</span></div>
+        <div class="m"><strong>Sills</strong><span>Cleaned and finished</span></div>
+        <div class="m"><strong>Screens</strong><span>Removed, washed, replaced</span></div>
+        <div class="m"><strong>Tracks</strong><span>Vacuumed out, grit and bugs gone</span></div>
+      </div>
+      <p class="lead">You pick how far it goes. Three packages, three prices, all built from your actual windows. And we will say it plainly: we are not the cheapest window cleaning you can hire, and we are not trying to be. We are the ones who clean the parts everybody else skips.</p>
+    </section>
+
+    <section class="sales">
+      <div class="guarantee">
+        <div class="eyebrow" style="color:#9fd8ff">Our Promise</div>
+        <h2>Every inch of every window, or we come back and make it right.</h2>
+        <p>That is not a slogan. It is the deal. If a window we cleaned is not right, we come back and make it right. Arnold Professional Window Cleaning is a proud member of the IWCA, the International Window Cleaning Association, and we clean to that standard on every job.</p>
+      </div>
+      <h2 style="margin-top:36px">The top package, priced out in the open</h2>
+      <p class="lead">The Premium Reset is the full package. For a home with up to 20 windows, here is what it would cost piece by piece, and what you actually pay.</p>
+      <div class="stack">
+        <div class="srow"><span>20 windows, inside and out</span><strong>$400</strong></div>
+        <div class="srow"><span>Track cleaning, vacuumed out</span><strong>$149</strong></div>
+        <div class="srow"><span>Screen cleaning</span><strong>$48</strong></div>
+        <div class="stotal"><span>Value $597. Premium Reset</span><span>$297</span></div>
+      </div>
+      <p class="lead" style="margin-top:14px">Bigger home? The quote below prices every window over 20 by the tier you pick, and shows you the number before you commit to anything. Smaller home? You pay the package price, never more.</p>
+    </section>
+
+    <section class="sales">
+      <div class="eyebrow">How It Works</div>
+      <h2>Your price in about a minute</h2>
+      <div class="steps3">
+        <div class="s"><div class="n">1</div><h3>Count your windows</h3><p>Tell us where you live and count your windows by type. French panes, sliders, and skylights each get counted the right way. Not sure what a type is called? The diagrams in our <a href="window-types.html">window types guide</a> show you.</p></div>
+        <div class="s"><div class="n">2</div><h3>See three prices</h3><p>Essential, Complete, and the Premium Reset, priced for your home from the windows you counted. No phone tag, no waiting on a callback, no payment due today.</p></div>
+        <div class="s"><div class="n">3</div><h3>Pick your package</h3><p>Choose the tier that fits how you want to spend, pick a date, and we confirm by email. We verify the count before work starts, and your price is corrected before we start, never after.</p></div>
+      </div>
+      <div class="salescta"><a class="btn btn-gold" href="#quote">Get My Instant Quote</a></div>
     </section>
 
     <main class="wrap wizard" id="quote">
