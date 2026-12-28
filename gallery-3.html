@@ -708,7 +708,7 @@
       <div class="cta-in">
         <div style="flex:1;min-width:260px;">
           <h2>Let's Make Your Windows Shine<span class="spark"> ✦</span></h2>
-          <p style="margin:14px 0 0;font-size:18px;color:#dceeff;max-width:34em;">Get your exact price up front, pick a time that fits your schedule, and let specialists handle the rest. New customers: start with the $297 Premium Reset.</p>
+          <p style="margin:14px 0 0;font-size:18px;color:#dceeff;max-width:34em;">Get your exact price up front, pick a time that fits your schedule, and let specialists handle the rest. New customers: get your custom quote in about a minute.</p>
         </div>
         <div class="cta-btns">
           <a class="btn btn-outline" href="mailto:arnoldcaleb617@gmail.com?subject=Window%20Cleaning%20Quote%20Request" style="border-color:#fff;color:#fff;">Email Us</a>
@@ -913,11 +913,11 @@
       lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLb(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 
-      // In-site pages: home view <-> $297 offer page view (shared header & footer)
+      // In-site pages: shared header & footer
       var viewHome = document.getElementById('viewHome');
       var viewOffer = document.getElementById('viewOffer');
       var homeTitle = document.title;
-      var OFFER_TITLE = '20 Windows for $297, Arnold Professional Window Cleaning | Norman, OK';
+      var OFFER_TITLE = 'Instant Quote, Arnold Professional Window Cleaning | Norman, OK';
       function route() {
         if (!viewHome || !viewOffer) return;
         var h = location.hash || '#top';
@@ -948,13 +948,13 @@
           'Email: ' + ov('oEmail'),
           'Zip Code: ' + ov('oZip'),
           'Windows: ' + ov('oWindows'),
-          'Offer: New Customer Special, 20 Windows for $297 (regular value $597)',
+          'Offer: Instant Quote Request',
           '',
           'Message:',
           ov('oMsg') || '(none)'
         ];
         var ohref = 'mailto:arnoldcaleb617@gmail.com'
-          + '?subject=' + encodeURIComponent('Claim, $297 Special (20 Windows), ' + oname)
+          + '?subject=' + encodeURIComponent('Instant Quote Request, ' + oname)
           + '&body=' + encodeURIComponent(olines.join('\n'));
         window.location.href = ohref;
         document.getElementById('claimOk').classList.add('show');
