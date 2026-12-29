@@ -147,6 +147,10 @@
       .truststrip{max-width:1200px;margin:6px auto 0;padding:14px 20px 30px;text-align:center;font-family:"Libre Franklin",sans-serif;font-weight:700;color:var(--ink);font-size:15.5px;}
       .truststrip span{margin:0 10px;white-space:nowrap;}
       @media (max-width:900px){.qwrap{grid-template-columns:1fr;padding-top:18px;} .qphoto{display:none;}}
+    
+      .tsave{font-size:14px;font-weight:700;color:#0d7a43;min-height:21px;margin:0 0 4px;}
+      .ft-discount{display:flex;gap:12px;align-items:flex-start;background:var(--pale-2);border:1.5px solid var(--line);border-radius:14px;padding:15px 17px;margin-top:20px;font-size:15.5px;line-height:1.5;cursor:pointer;}
+      .ft-discount input{width:21px;height:21px;margin-top:2px;accent-color:#eda40d;flex:none;cursor:pointer;}
     </style>
   </head>
   <body>
@@ -249,6 +253,7 @@
             <div class="tier" id="tier0">
               <h3>The Essential Clean</h3>
               <div class="tprice" id="p0">$197</div>
+              <div class="tsave" id="s0"></div>
               <div class="tfor">Glass and frames, done right.</div>
               <ul>
                 <li>Glass inside and out</li>
@@ -262,6 +267,7 @@
             <div class="tier" id="tier1">
               <h3>The Complete Clean</h3>
               <div class="tprice" id="p1">$247</div>
+              <div class="tsave" id="s1"></div>
               <div class="tfor">The whole visible window, finished.</div>
               <ul>
                 <li>Glass inside and out</li>
@@ -276,6 +282,7 @@
               <div class="badge">Best Value</div>
               <h3>The Premium Reset</h3>
               <div class="tprice" id="p2">$297</div>
+              <div class="tsave" id="s2"></div>
               <div class="tfor">Every inch of every window.</div>
               <ul>
                 <li>Glass inside and out</li>
@@ -287,6 +294,7 @@
               <button class="btn btn-gold pick" data-tier="2" type="button">Pick Premium Reset</button>
             </div>
           </div>
+          <label class="ft-discount"><input type="checkbox" id="f-first"><span><strong>First time with us? Take 10% off.</strong> Check this box if this is your first Arnold clean and the prices above drop by 10%. The discount is locked in when you book, and it shows right on your confirmation.</span></label>
           <div class="breakdown" id="r-break"></div>
           <div class="stormnote" id="r-storm" style="display:none"></div>
           <p class="hint" style="margin-top:14px">Not sure you counted right? <a href="window-types.html">See the window types guide</a> with diagrams of every type. Your price is verified and corrected before we start, never after.</p>
@@ -419,7 +427,18 @@
         var panes = parseInt($("f-grid").value, 10);
         var r = compute(counts, panes);
         lastResult = r;
-        r.totals.forEach(function (t, i) { $("p" + i).textContent = money(t); });
+        var ft = $("f-first").checked;
+        window.__ft = ft;
+        r.totals.forEach(function (t, i) {
+          if (ft) {
+            var disc = Math.round(t * 0.9);
+            $("p" + i).textContent = money(disc);
+            $("s" + i).textContent = "You save " + money(t - disc) + " (regular " + money(t) + ")";
+          } else {
+            $("p" + i).textContent = money(t);
+            $("s" + i).textContent = "";
+          }
+        });
         $("r-zip").textContent = $("f-zip").value.trim();
         var parts = [];
         parts.push(counts.std + " standard windows");
@@ -442,13 +461,16 @@
         return r;
       }
       $("next2").addEventListener("click", function () { renderResults(); showStep(3); });
+      $("f-first").addEventListener("change", function () { renderResults(); });
       document.querySelectorAll(".pick").forEach(function (b) {
         b.addEventListener("click", function () {
           pickedTier = parseInt(b.getAttribute("data-tier"), 10);
           var r = renderResults();
           var t = TIERS[pickedTier];
           $("r-summary").textContent =
-            t.name + ": " + money(r.totals[pickedTier]) + "\n" +
+            (window.__ft
+              ? t.name + ": " + money(Math.round(r.totals[pickedTier] * 0.9)) + " with your first-time 10% discount (regular " + money(r.totals[pickedTier]) + ")\n"
+              : t.name + ": " + money(r.totals[pickedTier]) + "\n") +
             "ZIP: " + $("f-zip").value.trim() + ($("f-sqft").value ? " (" + $("f-sqft").value + " sq ft)" : "") + ", " + $("f-floors").value + " floor" + ($("f-floors").value === "1" ? "" : "s") + "\n" +
             $("r-break").textContent + (counts.storm > 0 ? "\nPlus " + counts.storm + " storm window(s) to confirm in person, starting at $30 each." : "");
           showStep(4);
@@ -471,6 +493,7 @@
           quote_summary: summaryText,
           preferred_date: $("c-date").value || "(none)",
           notes: $("c-notes").value.trim() || "(none)",
+          first_time_10_percent_discount: window.__ft ? "YES, applied to the quoted price" : "no",
           source: "Instant quote page, ilovemycleanwindows.com"
         };
         $("r-final").textContent = summaryText;
