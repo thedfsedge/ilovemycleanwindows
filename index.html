@@ -666,8 +666,8 @@
           <h1 class="h1-usp">Every inch of every window, or we come back and make it right.</h1>
           <p class="hero-sub">We don't clean windows for everybody, we do the premium clean. Inside, outside, tracks, sills, and screens, detailed by specialists who clean windows and only windows. So the morning light comes through the way it did the day you fell in love with the house.</p>
           <div class="hero-ctas">
-            <a class="btn btn-navy" href="#book">Get My Upfront Price</a>
-            <a class="btn btn-outline" href="quote.html">See Your Three Prices</a>
+            <a class="btn btn-navy" href="quote.html">Get My Instant Quote</a>
+            <a class="btn btn-outline" href="gallery.html">See Our Work</a>
           </div>
           <p class="hero-trust">IWCA member • Upfront quote before we start • Satisfaction guaranteed</p>
           <p class="hero-strip">Locally Owned • Norman, OK • The Premium Clean</p>
@@ -936,7 +936,7 @@
               <li><a href="about.html">About Us</a></li>
               <li><a href="quote.html">Pricing</a></li>
               <li><a href="gallery.html">Photo Gallery</a></li>
-              <li><a href="#why">Why Choose Us</a></li>
+              <li><a href="about.html">Why Choose Us</a></li>
               <li><a href="#book">Book Online</a></li>
             </ul>
           </div>
@@ -996,11 +996,16 @@
           'Message:',
           v('fMsg') || '(none)'
         ];
-        var href = 'mailto:arnoldcaleb617@gmail.com'
-          + '?subject=' + encodeURIComponent('Appointment Request, ' + v('fService'))
-          + '&body=' + encodeURIComponent(lines.join('\n'));
-        window.location.href = href;
-        document.getElementById('formOk').classList.add('show');
+        var payload = { name: name, phone: v('fPhone'), email: v('fEmail'), _replyto: v('fEmail'), zip: v('fZip'), service: v('fService'), message: v('fMsg') || '(none)', _subject: 'Appointment Request, ' + v('fService') };
+        fetch('https://formsubmit.co/ajax/arnoldcaleb617@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+          .then(function (r) { if (!r.ok) throw new Error('send failed'); return r.json(); }).then(function (data) { if (!data || String(data.success) !== 'true') throw new Error('send failed'); document.getElementById('formOk').classList.add('show'); })
+          .catch(function () {
+            var href = 'mailto:arnoldcaleb617@gmail.com'
+              + '?subject=' + encodeURIComponent('Appointment Request, ' + v('fService'))
+              + '&body=' + encodeURIComponent(lines.join('\n'));
+            window.location.href = href;
+            document.getElementById('formOk').classList.add('show');
+          });
       });
 
       // Window cleaning tabs, one specialty, three ways we serve it
