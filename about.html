@@ -1131,5 +1131,16 @@
     </script>
 
     <div class="sticky-cta"><a class="btn btn-gold" href="tel:+14057192028">Call Now</a><a class="btn btn-sky" href="#book">Book Online</a><a class="btn btn-outline" href="mailto:arnoldcaleb617@gmail.com?subject=Window%20Cleaning%20Quote%20Request">Email Us</a></div>
+  
+    <script>
+      (function () {
+        try {
+          if (new URLSearchParams(window.location.search).get('service') === 'commercial') {
+            var sel = document.getElementById('fService');
+            if (sel) sel.value = 'Window Cleaning, Commercial';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </body>
 </html>
