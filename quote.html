@@ -500,17 +500,22 @@
         var btn = $("sendQuote");
         btn.disabled = true;
         btn.textContent = "Sending...";
+        var ctl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null;
         fetch("https://formsubmit.co/ajax/arnoldcaleb617@gmail.com", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: ctl ? ctl.signal : undefined
         }).then(function (r) {
+          if (timer) clearTimeout(timer);
           if (!r.ok) throw new Error("send failed");
           return r.json();
         }).then(function (data) {
           if (!data || String(data.success) !== "true") throw new Error("send failed");
           showStep(5);
         }).catch(function () {
+          if (timer) clearTimeout(timer);
           var body = "Name: " + name + "\nEmail: " + email + "\n" + summaryText +
             ($("c-date").value ? "\nPreferred date: " + $("c-date").value : "") +
             ($("c-notes").value.trim() ? "\nNotes: " + $("c-notes").value.trim() : "") +
