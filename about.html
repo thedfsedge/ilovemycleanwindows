@@ -947,7 +947,7 @@
           v('fMsg') || '(none)'
         ];
         var payload = { name: name, phone: v('fPhone'), email: v('fEmail'), _replyto: v('fEmail'), zip: v('fZip'), service: v('fService'), message: v('fMsg') || '(none)', _subject: 'Appointment Request, ' + v('fService') };
-        fetch('https://formsubmit.co/ajax/arnoldcaleb617@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+        (function () { var ctl = ('AbortController' in window) ? new AbortController() : null; var timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null; return fetch('https://formsubmit.co/ajax/arnoldcaleb617@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined }).then(function (r) { if (timer) clearTimeout(timer); return r; }, function (e) { if (timer) clearTimeout(timer); throw e; }); })()
           .then(function (r) { if (!r.ok) throw new Error('send failed'); return r.json(); }).then(function (data) { if (!data || String(data.success) !== 'true') throw new Error('send failed'); document.getElementById('formOk').classList.add('show'); })
           .catch(function () {
             var href = 'mailto:arnoldcaleb617@gmail.com'
