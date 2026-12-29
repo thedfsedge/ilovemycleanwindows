@@ -881,7 +881,7 @@
               <li><a href="about.html">About Us</a></li>
               <li><a href="quote.html">Pricing</a></li>
               <li><a href="gallery.html">Photo Gallery</a></li>
-              <li><a href="#why">Why Choose Us</a></li>
+              <li><a href="about.html">Why Choose Us</a></li>
               <li><a href="#book">Book Online</a></li>
             </ul>
           </div>
@@ -941,11 +941,16 @@
           'Message:',
           v('fMsg') || '(none)'
         ];
-        var href = 'mailto:arnoldcaleb617@gmail.com'
-          + '?subject=' + encodeURIComponent('Appointment Request, ' + v('fService'))
-          + '&body=' + encodeURIComponent(lines.join('\n'));
-        window.location.href = href;
-        document.getElementById('formOk').classList.add('show');
+        var payload = { name: name, phone: v('fPhone'), email: v('fEmail'), _replyto: v('fEmail'), zip: v('fZip'), service: v('fService'), message: v('fMsg') || '(none)', _subject: 'Appointment Request, ' + v('fService') };
+        fetch('https://formsubmit.co/ajax/arnoldcaleb617@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+          .then(function (r) { if (!r.ok) throw new Error('send failed'); return r.json(); }).then(function (data) { if (!data || String(data.success) !== 'true') throw new Error('send failed'); document.getElementById('formOk').classList.add('show'); })
+          .catch(function () {
+            var href = 'mailto:arnoldcaleb617@gmail.com'
+              + '?subject=' + encodeURIComponent('Appointment Request, ' + v('fService'))
+              + '&body=' + encodeURIComponent(lines.join('\n'));
+            window.location.href = href;
+            document.getElementById('formOk').classList.add('show');
+          });
       });
 
       // Window cleaning tabs, one specialty, three ways we serve it
