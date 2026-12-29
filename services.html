@@ -683,6 +683,32 @@
         .sv-close{padding:72px 0;}
         .sv-ctas .sv-gold,.sv-ctas .sv-ghostw{width:100%;}
       }
+    
+      /* Mobile + dark-mode refinements */
+      section[id], footer[id]{scroll-margin-top:88px;}
+      @media (prefers-color-scheme: dark){
+        .sv-split h2,.sv-std h2,.sv-gal h2,.sv-faq h2,.hp-split h2,.hp-pricehead h2,.hp-faq h2{color:#ffffff;}
+        .sv-row .rn{color:#ffffff;}
+        .sv-pkg h3{color:#ffffff;}
+        .sv-tags span{color:#8fd5fc;background:transparent;}
+        .hp-trust{color:#ffffff;}
+        .hp-pkg{background:#0c2748;border-color:rgba(255,255,255,.16);}
+        .hp-pkg h3,.hp-pkg .pr{color:#ffffff;}
+        .hp-pkg p{color:#c5d5e5;}
+      }
+      @media (max-width:760px){
+        .header-in{padding:8px 16px;}
+        .brand img{height:40px;}
+        body{padding-bottom:72px;}
+        .sticky-cta{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px;}
+        .sticky-cta .btn{padding:11px 8px;font-size:15px;}
+      }
+
+      .sv-gal figure img{width:100%;height:auto;aspect-ratio:auto;object-fit:fill;}
+      @media (max-width:900px){
+        .sv-row{grid-template-columns:1fr;gap:3px;padding:13px 0;}
+        .sv-gal .grid{gap:28px;}
+      }
     </style>
   </head>
   <body>
@@ -1088,6 +1114,6 @@
     </script>
       
 
-    <div class="sticky-cta"><a class="btn btn-gold" href="tel:+14057192028">Call Now</a><a class="btn btn-sky" href="about.html#book">Book Online</a><a class="btn btn-outline" href="mailto:arnoldcaleb617@gmail.com?subject=Window%20Cleaning%20Quote%20Request">Email Us</a></div>
+    <div class="sticky-cta"><a class="btn btn-gold" href="quote.html">Get My Instant Quote</a><a class="btn btn-outline" href="tel:+14057192028">Call Now</a></div>
   </body>
 </html>
