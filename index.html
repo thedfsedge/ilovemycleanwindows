@@ -679,6 +679,26 @@
         .hp-ctas .hp-gold,.hp-ctas .hp-ghostw{width:100%;}
         .hp-trust{font-size:14.5px;gap:10px;}
       }
+    
+      /* Mobile + dark-mode refinements */
+      section[id], footer[id]{scroll-margin-top:88px;}
+      @media (prefers-color-scheme: dark){
+        .sv-split h2,.sv-std h2,.sv-gal h2,.sv-faq h2,.hp-split h2,.hp-pricehead h2,.hp-faq h2{color:#ffffff;}
+        .sv-row .rn{color:#ffffff;}
+        .sv-pkg h3{color:#ffffff;}
+        .sv-tags span{color:#8fd5fc;background:transparent;}
+        .hp-trust{color:#ffffff;}
+        .hp-pkg{background:#0c2748;border-color:rgba(255,255,255,.16);}
+        .hp-pkg h3,.hp-pkg .pr{color:#ffffff;}
+        .hp-pkg p{color:#c5d5e5;}
+      }
+      @media (max-width:760px){
+        .header-in{padding:8px 16px;}
+        .brand img{height:40px;}
+        body{padding-bottom:72px;}
+        .sticky-cta{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px;}
+        .sticky-cta .btn{padding:11px 8px;font-size:15px;}
+      }
     </style>
       <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"LocalBusiness","name":"Arnold Professional Window Cleaning","url":"https://ilovemycleanwindows.com/","email":"arnoldcaleb617@gmail.com","telephone":"+1-405-719-2028","priceRange":"$$","description":"Premium window cleaning in Norman, OK. Inside and out, tracks, sills, and screens by specialists who clean windows and only windows.","address":{"@type":"PostalAddress","addressLocality":"Norman","addressRegion":"OK","addressCountry":"US"},"areaServed":["Norman, OK","Oklahoma City, OK","Moore, OK","Nichols Hills, OK","Edmond, OK","Newcastle, OK"],"memberOf":{"@type":"Organization","name":"International Window Cleaning Association"},"makesOffer":{"@type":"Offer","price":"297","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Premium Reset: 20 windows cleaned inside and out with tracks, sills, and screens"}}}
@@ -1100,6 +1120,6 @@
     </script>
       
 
-    <div class="sticky-cta"><a class="btn btn-sky" href="quote.html">Get My Instant Quote</a><a class="btn btn-gold" href="tel:+14057192028">Call Now</a></div>
+    <div class="sticky-cta"><a class="btn btn-gold" href="quote.html">Get My Instant Quote</a><a class="btn btn-outline" href="tel:+14057192028">Call Now</a></div>
   </body>
 </html>
