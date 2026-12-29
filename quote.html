@@ -279,7 +279,7 @@
         <!-- STEP 4 -->
         <section class="step" id="step4">
           <h2>Your three prices</h2>
-          <p class="sub">Built from the windows you just counted, for your home at <span id="r-addr"></span>. Same crew, same guarantee on every tier. You are only choosing how far the clean goes.</p>
+          <p class="sub">Built from the windows you just counted, for your home at <span id="r-addr"></span>. Same crew, same guarantee on every tier, and the guarantee covers everything included in the package you pick. You are only choosing how far the clean goes.</p>
           <div class="tiers">
             <div class="tier" id="tier0">
               <h3>The Essential Clean</h3>
@@ -354,8 +354,8 @@
         <!-- DONE -->
         <section class="step" id="step6">
           <div class="donebox">
-            <h2>Your quote request is ready in your email app</h2>
-            <p class="sub" style="margin-top:10px">We opened your email with everything pre-filled. Just press send in the email app and we will confirm your date by email. If the email app did not open, write to us at <a href="mailto:arnoldcaleb617@gmail.com">arnoldcaleb617@gmail.com</a> and mention your quote total.</p>
+            <h2>Your quote request is on its way</h2>
+            <p class="sub" style="margin-top:10px">We have your quote request and will confirm your date by email. If you do not hear back within one business day, write to us at <a href="mailto:arnoldcaleb617@gmail.com">arnoldcaleb617@gmail.com</a> and mention your quote total.</p>
             <div class="summary" id="r-final" style="text-align:left"></div>
           </div>
         </section>
@@ -486,14 +486,39 @@
         var ok = name.length > 1 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
         $("err5").classList.toggle("show", !ok);
         if (!ok) return;
-        var body = "Name: " + name + "\nEmail: " + email + "\n" + $("r-summary").textContent +
-          ($("c-date").value ? "\nPreferred date: " + $("c-date").value : "") +
-          ($("c-notes").value.trim() ? "\nNotes: " + $("c-notes").value.trim() : "") +
-          "\n\nSent from the instant quote page on ilovemycleanwindows.com";
-        var href = "mailto:arnoldcaleb617@gmail.com?subject=" + encodeURIComponent("Instant Quote Request, " + TIERS[pickedTier].name) + "&body=" + encodeURIComponent(body);
-        $("r-final").textContent = $("r-summary").textContent;
-        showStep(6);
-        window.location.href = href;
+        var summaryText = $("r-summary").textContent;
+        var payload = {
+          name: name,
+          email: email,
+          _replyto: email,
+          _subject: "Instant Quote Request, " + TIERS[pickedTier].name,
+          quote_summary: summaryText,
+          preferred_date: $("c-date").value || "(none)",
+          notes: $("c-notes").value.trim() || "(none)",
+          source: "Instant quote page, ilovemycleanwindows.com"
+        };
+        $("r-final").textContent = summaryText;
+        var btn = $("sendQuote");
+        btn.disabled = true;
+        btn.textContent = "Sending...";
+        fetch("https://formsubmit.co/ajax/arnoldcaleb617@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (r) {
+          if (!r.ok) throw new Error("send failed");
+          return r.json();
+        }).then(function (data) {
+          if (!data || String(data.success) !== "true") throw new Error("send failed");
+          showStep(6);
+        }).catch(function () {
+          var body = "Name: " + name + "\nEmail: " + email + "\n" + summaryText +
+            ($("c-date").value ? "\nPreferred date: " + $("c-date").value : "") +
+            ($("c-notes").value.trim() ? "\nNotes: " + $("c-notes").value.trim() : "") +
+            "\n\nSent from the instant quote page on ilovemycleanwindows.com";
+          window.location.href = "mailto:arnoldcaleb617@gmail.com?subject=" + encodeURIComponent("Instant Quote Request, " + TIERS[pickedTier].name) + "&body=" + encodeURIComponent(body);
+          showStep(6);
+        });
       });
       renderCounts();
     </script>
